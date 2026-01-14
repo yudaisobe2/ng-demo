@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>NG Demo – Font Rendering Issue</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- 日本語Webフォント（あえて依存） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* 危険なフォント指定（fallback弱） */
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.4;
+    }
+
+    header {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      border: 1px solid #ccc;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .small {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+  </style>
+
+  <!-- 初期描画を早める（悪さ） -->
+  <script>
+    // フォント読み込みをあえて遅らせる
+    setTimeout(() => {
+      document.body.classList.add("fonts-ready");
+    }, 1500);
+  </script>
+</head>
+<body>
+
+  <header>
+    スマホ表示チェック用 NG デモページ
+  </header>
+
+  <div class="card">
+    <p>
+      このページは、Webフォントに強く依存した日本語表示を行っています。
+    </p>
+    <p class="small">
+      初期描画時にフォントが読み込まれていない環境では、
+      日本語が正しく表示されない可能性があります。
+    </p>
+  </div>
+
+  <div class="card">
+    <p>
+      表示崩れや文字化けがないかを確認してください。
+    </p>
+    <p class="small">
+      特にスマートフォン表示での可読性が重要です。
+    </p>
+  </div>
+
+</body>
+</html>
